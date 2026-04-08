@@ -57,19 +57,10 @@ CampusOS converts plain text into real-world actions — not just suggestions.
 
 ```
 .
-├── main.py
+├── .venv
 ├── requirements.txt
-├── agents/
-│   ├── orchestrator.py
-│   ├── task_agent.py
-│   ├── study_agent.py
-│   ├── scheduler_agent.py
-│   └── context_agent.py
-├── tools/
-│   ├── datastore.py
-│   ├── calendar.py
-│   └── notes.py
-├── config/
+├── agent.py
+├── __init__.py
 ├── .env
 └── README.md
 ```
@@ -97,11 +88,16 @@ uvicorn main:app --reload
 ## ☁️ Deploy to Cloud Run
 
 ```bash
-gcloud run deploy campusos \
-  --source . \
+uvx --from google-adk==1.14.0 \
+adk deploy cloud_run \
+  --project=$PROJECT_ID \
   --region=us-central1 \
-  --allow-unauthenticated \
-  --set-env-vars GEMINI_API_KEY=YOUR_API_KEY
+  --service_name=sage \
+  --with_ui \
+  . \
+  -- \
+  --labels=dev-tutorial=an-adk \
+  --service-account=$SERVICE_ACCOUNT
 ```
 
 ---
@@ -152,12 +148,6 @@ It's your **AI Chief of Staff** for student life.
 ## 🤝 Contributing
 
 Pull requests are welcome! For major changes, please open an issue first to discuss what you'd like to change.
-
----
-
-## 📄 License
-
-[MIT License](LICENSE)
 
 ---
 
